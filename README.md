@@ -11,19 +11,21 @@ Resources:	4 GB RAM, 4 CPUs, 25 GB virtual disk
 
 <img width="1564" height="935" alt="01-virtualbox-overview png" src="https://github.com/user-attachments/assets/8e66f843-18d3-4861-ada7-c75804c1064b" />
 
-Setup
+1 - Setup
 Installed Ubuntu from the ISO, created a user account and updated the system with sudo apt update && sudo apt upgrade.
 Installed VirtualBox Guest Additions manually from the mounted disc, then took a snapshot as a clean restore point:
 
 sudo apt install -y build-essential dkms linux-headers-$(uname -r)
 sudo sh ./VBoxLinuxAdditions.run
 
-System update summary Guest Additions installer output
+<img width="1543" height="934" alt="Screenshot 2026-11-28 202259" src="https://github.com/user-attachments/assets/1b2d04fd-8487-4d71-aa64-0101a492a09d" />
+
+<img width="1591" height="1001" alt="Screenshot 2026-11-28 204613" src="https://github.com/user-attachments/assets/3821b75c-7826-403a-a241-a6252f2c772e" />
 
 Issues solved: the Guest Additions installer did not start automatically, so I ran it manually; a stray space in an apt command caused a syntax error; and sudo reboot was blocked by the active desktop session, 
 so I restarted from the desktop instead.
 
-Explore the System
+2 - Explore the System
 
 uname -a    # kernel and system information
 df -h       # disk usage
@@ -35,7 +37,7 @@ Checked the kernel version, disk space (25 GB, 30% used), memory (3.3 GB) and ne
 Output of uname, df, free and ip a
 
 
-Users and Permissions
+3 - Users and Permissions
 
 sudo adduser testuser
 echo "Hello World!" > myfile.txt
@@ -48,7 +50,7 @@ Created a second user and restricted a file to its owner with chmod 600. The sec
 Creating a user and changing file permissions Permission denied for the second user
 
 
-Software Management
+4 - Software Management
 
 sudo apt install htop
 htop
@@ -59,7 +61,7 @@ Installed htop, used it to monitor processes and memory use, then removed it.
 htop showing running processes Removing htop with apt
 
 
-Break It and Fix It
+5 - Break It and Fix It
 
 For each fault I followed the same method: identify the problem, find the likely cause, test it, apply a fix, verify the fix and document it.
 
