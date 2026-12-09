@@ -12,18 +12,21 @@ Resources:	4 GB RAM, 4 CPUs, 25 GB virtual disk
 <img width="1564" height="935" alt="01-virtualbox-overview png" src="https://github.com/user-attachments/assets/8e66f843-18d3-4861-ada7-c75804c1064b" />
 
 1 - Setup
+<img width="2319" height="1276" alt="Screenshot 2026-11-25 224457" src="https://github.com/user-attachments/assets/9f9b953e-f0f2-4baa-8204-d0aeb7b8381c" />
 Installed Ubuntu from the ISO, created a user account and updated the system with sudo apt update && sudo apt upgrade.
 Installed VirtualBox Guest Additions manually from the mounted disc, then took a snapshot as a clean restore point:
 
 sudo apt install -y build-essential dkms linux-headers-$(uname -r)
+<img width="1552" height="910" alt="Screenshot 2026-11-28 203905" src="https://github.com/user-attachments/assets/db41738e-ae56-4167-b906-3c84b4d5cc36" />
+
 sudo sh ./VBoxLinuxAdditions.run
 
-<img width="1543" height="934" alt="Screenshot 2026-11-28 202259" src="https://github.com/user-attachments/assets/1b2d04fd-8487-4d71-aa64-0101a492a09d" />
-
-<img width="1591" height="1001" alt="Screenshot 2026-11-28 204613" src="https://github.com/user-attachments/assets/3821b75c-7826-403a-a241-a6252f2c772e" />
 
 Issues solved: the Guest Additions installer did not start automatically, so I ran it manually; a stray space in an apt command caused a syntax error; and sudo reboot was blocked by the active desktop session, 
 so I restarted from the desktop instead.
+
+<img width="1510" height="1021" alt="Screenshot 2026-11-28 204307" src="https://github.com/user-attachments/assets/4dd1b715-c2e1-41c4-8a68-365abcfa68ab" />
+
 
 2 - Explore the System
 
@@ -46,7 +49,7 @@ su - testuser
 cat /home/vboxuser1/myfile.txt   - Permission denied
 
 Created a second user and restricted a file to its owner with chmod 600. The second user then received "Permission denied", confirming how Linux file permissions work.
-
+<img width="1161" height="724" alt="Screenshot 2026-11-29 185136" src="https://github.com/user-attachments/assets/133a4f69-d43b-43fc-9317-459e09016543" />
 Creating a user and changing file permissions Permission denied for the second user
 
 
