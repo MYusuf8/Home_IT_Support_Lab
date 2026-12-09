@@ -9,7 +9,7 @@ Virtualisation: Oracle VirtualBox 7.2.x (Guest Additions 7.2.20)
 Guest OS:	Ubuntu 26.04 LTS (kernel 7.0.0-44)
 Resources:	4 GB RAM, 4 CPUs, 25 GB virtual disk
 
-VirtualBox Manager showing the Ubuntu1 and Windows 11 virtual machines
+<img width="1564" height="935" alt="01-virtualbox-overview png" src="https://github.com/user-attachments/assets/8e66f843-18d3-4861-ada7-c75804c1064b" />
 
 Setup
 Installed Ubuntu from the ISO, created a user account and updated the system with sudo apt update && sudo apt upgrade.
