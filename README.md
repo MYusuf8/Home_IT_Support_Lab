@@ -38,15 +38,17 @@ ip a        # network interfaces and IP addresses
 Checked the kernel version, disk space (25 GB, 30% used), memory (3.3 GB) and network address.
 
 Output of uname, df, free and ip a
-
+<img width="1182" height="736" alt="Screenshot 2026-11-29 183506" src="https://github.com/user-attachments/assets/8b6cac87-69a8-4627-b4bd-9d52ff70c89f" />
 
 3 - Users and Permissions
 
 sudo adduser testuser
 echo "Hello World!" > myfile.txt
 chmod 600 myfile.txt           - restrict the file to its owner
+<img width="1161" height="724" alt="Screenshot 2026-11-29 185136" src="https://github.com/user-attachments/assets/e69eb43f-7506-45f8-b9a0-230c49cfef6e" />
 su - testuser
 cat /home/vboxuser1/myfile.txt   - Permission denied
+<img width="1135" height="722" alt="Screenshot 2026-11-29 185544" src="https://github.com/user-attachments/assets/ac37eb1b-8430-4b96-892c-525baafc3d40" />
 
 Created a second user and restricted a file to its owner with chmod 600. The second user then received "Permission denied", confirming how Linux file permissions work.
 <img width="1161" height="724" alt="Screenshot 2026-11-29 185136" src="https://github.com/user-attachments/assets/133a4f69-d43b-43fc-9317-459e09016543" />
@@ -60,7 +62,7 @@ htop
 sudo apt remove htop
 
 Installed htop, used it to monitor processes and memory use, then removed it.
-
+<img width="1144" height="701" alt="Screenshot 2026-11-29 185931" src="https://github.com/user-attachments/assets/26b29c76-6726-4735-b6bd-4f2816ff31e1" />
 htop showing running processes Removing htop with apt
 
 
