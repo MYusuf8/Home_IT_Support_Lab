@@ -30,10 +30,10 @@ so I restarted from the desktop instead.
 
 2 - Explore the System
 
-uname -a    # kernel and system information
-df -h       # disk usage
-free -h     # memory usage
-ip a        # network interfaces and IP addresses
+uname -a    kernel and system information
+df -h       disk usage
+free -h     memory usage
+ip a        network interfaces and IP addresses
 
 Checked the kernel version, disk space (25 GB, 30% used), memory (3.3 GB) and network address.
 
@@ -71,22 +71,26 @@ htop showing running processes Removing htop with apt
 For each fault I followed the same method: identify the problem, find the likely cause, test it, apply a fix, verify the fix and document it.
 
 Scenario A: Network connection disabled
+<img width="1158" height="714" alt="Screenshot 2026-11-30 214357" src="https://github.com/user-attachments/assets/c0c8672e-5fd2-4ef5-a3b8-111dc1af53ec" />
 
 Problem: the VM had no network connection.
 Diagnosis: ip a showed the network interface (enp0s3) with no IP address assigned.
+<img width="1167" height="718" alt="Screenshot 2026-11-30 214507" src="https://github.com/user-attachments/assets/8039edf9-7bef-495d-9f9e-a1e819b2d59f" />
 Fix: turned the wired connection back on in Settings, Network.
 
 Wired connection disabled in Network settings ip a showing no IP address Connection restored
+<img width="1177" height="722" alt="Screenshot 2026-11-30 215027" src="https://github.com/user-attachments/assets/6ead7ff7-e0ec-44c7-b4ce-595322dec0b8" />
+
 
 Scenario B: DNS fault
 
 Problem: websites could not be reached by name even though the VM appeared connected.
 Diagnosis:
 
-ping 8.8.8.8         # works: 0% packet loss, so the connection is fine
-ping bbc.co.uk       # fails: "Temporary failure in name resolution"
-nslookup bbc.co.uk   # times out against the local resolver
-resolvectl status    # shows the DNS server is set to 1.2.3.4
+ping 8.8.8.8         works: 0% packet loss, so the connection is fine
+ping bbc.co.uk       fails: "Temporary failure in name resolution"
+nslookup bbc.co.uk   times out against the local resolver
+resolvectl status    shows the DNS server is set to 1.2.3.4
 
 An IP address responded but a name did not, so the fault was DNS, and resolvectl status showed the cause: an invalid DNS server (1.2.3.4). 
 IPv6 was disabled for the test so it could not supply a working DNS server.
